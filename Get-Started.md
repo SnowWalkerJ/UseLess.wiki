@@ -21,10 +21,10 @@ First we need a web handler:
 handler::OCTableT String IO String
 handler = do
     url <- popTaskT                                                   -- get task url from open-close table
-    html <- lift $ fromURL url                                        -- parse html to Tag tree
-    trueHtml <- return $ fromMaybe (Text "") html
-    title <- return $ findByTag "title" trueHtml ?>> getContent       -- get title
-    newLinks <- return $ findByTag "a" trueHtml ?>> getAttr "href"    -- get all the links in the page
+    maybeHtml <- lift $ fromURL url                                   -- parse html to Tag tree
+    html <- return $ fromMaybe (Text "") maybeHtml                    -- unwrap Maybe
+    title <- return $ findByTag "title" html ?>> getContent           -- get title
+    newLinks <- return $ findByTag "a" html ?>> getAttr "href"        -- get all the links in the page
     s <- return $ map (takeWhile (\x->x/='#')) $ catMaybes $ map (resolvePath url) newLinks  -- delete the content after "#" of the url, for they belong to the same pages
     sequence_ $ fmap pushTaskT s                                      -- push these new links to the task open-close table
     return $ case title of                                            -- return the parsed data, which is the title of the page
