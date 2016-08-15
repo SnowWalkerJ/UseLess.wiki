@@ -9,7 +9,7 @@ Useless Framework provides:
 - a monad transformer that supports Open-Close Table algorithm, to help task scheduling
 
 This Wiki contains the following pages:
-- Get Started
+- [Get Started](Get-Started)
 - Data.Crawler
 - Data.HTML
 - Data.HTML.Parser
