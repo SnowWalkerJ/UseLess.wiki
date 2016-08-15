@@ -15,7 +15,7 @@ import Data.OCTable
 ```
 
 ----------
-### web handler
+### Web handler
 First we need a web handler:
 ```Haskell
 handler::OCTableT String IO String
@@ -32,7 +32,7 @@ handler = do
         h:_ -> h
 ```
 
-In many webpages, links are referred as relative paths. Unfortunately, this version of UseLess isn't able to translate them to absolute paths. So we also need a function to reach the goal.
+In many webpages, links are referred to as relative paths. Unfortunately, this version of UseLess isn't able to translate them to absolute paths. So we also need a function to reach the goal.
 ```Haskell
 resolvePath::String->String->Maybe String
 resolvePath currentPath targetPath = 
@@ -48,7 +48,7 @@ resolvePath currentPath targetPath =
 ```
 
 -------
-### data handler
+### Data handler
 In this part, you can do whatever you want to the data the web handler passes to you. Usually, you may want to write them to the database, or directly pass them to other services. As a tutorial, we only print the titles of the pages.
 
 ```Haskell
